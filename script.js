@@ -5,17 +5,24 @@ window.addEventListener('load', function() {
     }, 1500);
 });
 
-// Theme toggle
-const themeToggle = document.getElementById('themeToggle');
-const currentTheme = localStorage.getItem('theme') || 'light';
-document.documentElement.setAttribute('data-theme', currentTheme);
-themeToggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-
-themeToggle.addEventListener('click', function() {
-    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-    this.textContent = theme === 'dark' ? '☀️' : '🌙';
+// Simple theme toggle
+document.addEventListener('DOMContentLoaded', function() {
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    
+    // Set initial theme
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    
+    // Toggle theme on click
+    themeToggle.addEventListener('click', function() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        this.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    });
 });
 
 // Header scroll effect
@@ -329,6 +336,94 @@ serviceModal.addEventListener('click', function(e) {
     }
 });
 
+// Quote modal functionality
+const quoteModal = document.getElementById('quoteModal');
+const quoteModalClose = document.getElementById('quoteModalClose');
+const quoteForm = document.getElementById('quoteForm');
+let currentServiceForQuote = '';
+
+// Handle quote button clicks
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('modal-quote')) {
+        const serviceTitle = document.getElementById('modalTitle').textContent;
+        currentServiceForQuote = serviceTitle;
+        document.getElementById('quoteService').value = serviceTitle;
+        
+        serviceModal.classList.remove('active');
+        quoteModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+});
+
+quoteModalClose.addEventListener('click', function() {
+    quoteModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+});
+
+quoteModal.addEventListener('click', function(e) {
+    if (e.target.classList.contains('modal-backdrop')) {
+        quoteModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+});
+
+// Quote form submission
+quoteForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const submitBtn = this.querySelector('.submit-btn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoader = submitBtn.querySelector('.btn-loader');
+    
+    submitBtn.disabled = true;
+    btnText.style.display = 'none';
+    btnLoader.style.display = 'flex';
+    
+    const formData = new FormData(e.target);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const service = formData.get('service');
+    const budget = formData.get('budget');
+    const timeline = formData.get('timeline');
+    const details = formData.get('details');
+    
+    let whatsappMessage = `Hello! I'd like to request a quote for ${service}.
+
+Name: ${name}
+Email: ${email}
+Service: ${service}
+Budget: ${budget}`;
+    
+    if (timeline) {
+        whatsappMessage += `
+Timeline: ${timeline}`;
+    }
+    
+    whatsappMessage += `
+Project Details: ${details}`;
+    
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    const whatsappURL = `https://wa.me/233595107319?text=${encodedMessage}`;
+    
+    setTimeout(() => {
+        window.open(whatsappURL, '_blank');
+        
+        btnLoader.style.display = 'none';
+        btnText.textContent = 'Quote Requested!';
+        btnText.style.display = 'inline';
+        submitBtn.style.background = '#10b981';
+        
+        setTimeout(() => {
+            quoteModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            submitBtn.disabled = false;
+            btnText.textContent = 'Request Quote';
+            submitBtn.style.background = '';
+            e.target.reset();
+        }, 2000);
+    }, 1500);
+});
+
 // Portfolio modal
 const portfolioItems2 = document.querySelectorAll('.portfolio-btn');
 const portfolioModal = document.getElementById('portfolioModal');
@@ -495,10 +590,14 @@ document.addEventListener('keydown', function(e) {
             portfolioModal.classList.remove('active');
             document.body.style.overflow = 'auto';
         }
+        if (quoteModal.classList.contains('active')) {
+            quoteModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
     }
 });
 
-// Initialize
+// Initialize other components
 document.addEventListener('DOMContentLoaded', function() {
     initTestimonialSlider();
     showSlide(0);

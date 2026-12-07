@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0B1020;
+  --foreground: #F4F5F7;
+
+  /* AziNxt visual tokens */
+  --color-obsidian: #0B1020;
+  --color-deep-blue: #151D30;
+  --color-warm-gold: #D5AA5A;
+  --color-off-white: #F4F5F7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-obsidian: #0B1020;
+  --color-deep-blue: #151D30;
+  --color-warm-gold: #D5AA5A;
+  --color-off-white: #F4F5F7;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}

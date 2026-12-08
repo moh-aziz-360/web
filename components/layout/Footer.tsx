@@ -17,10 +17,10 @@ export function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-off-white">Services</h4>
             <ul className="mt-3 space-y-2 text-sm text-off-white/70">
-              <li><Link href="/services" className="hover:text-warm-gold">Web Development</Link></li>
-              <li><Link href="/services" className="hover:text-warm-gold">UI/UX Design</Link></li>
-              <li><Link href="/services" className="hover:text-warm-gold">Mobile Apps</Link></li>
-              <li><Link href="/services" className="hover:text-warm-gold">Branding</Link></li>
+              <li><Link href="/services" className="hover:text-warm-gold">Websites & Web Applications</Link></li>
+              <li><Link href="/services" className="hover:text-warm-gold">E-Commerce Solutions</Link></li>
+              <li><Link href="/services" className="hover:text-warm-gold">Custom Business Software</Link></li>
+              <li><Link href="/services" className="hover:text-warm-gold">Maintenance & Technical Support</Link></li>
             </ul>
           </div>
           <div>

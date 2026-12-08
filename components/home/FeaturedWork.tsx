@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -45,44 +46,24 @@ export function FeaturedWork() {
           </Link>
         </div>
 
-        <div className="relative rounded-2xl border border-white/10 bg-deep-blue/80 p-4 backdrop-blur-md">
+        <div className="relative self-start overflow-hidden rounded-2xl border border-white/10 bg-deep-blue/80 p-3 backdrop-blur-md">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-warm-gold/40 to-transparent" />
-          <div className="rounded-xl border border-white/10 bg-obsidian/70 p-4">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs text-off-white/60">
-                Spare-Parts Compatibility Filter
-              </span>
-              <span className="rounded-full bg-warm-gold/15 px-2 py-0.5 font-mono text-xs text-warm-gold">
-                Live
-              </span>
-            </div>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {["Vehicle Type", "Make", "Category"].map((label) => (
-                <div
-                  key={label}
-                  className="rounded-lg border border-white/10 bg-deep-blue px-3 py-2 text-xs text-off-white/70"
-                >
-                  {label}
-                </div>
-              ))}
-            </div>
-            <div className="mt-4 rounded-lg border border-white/10 bg-deep-blue p-3">
-              <div className="flex items-center justify-between text-xs text-off-white/70">
-                <span>Brake Pad Set — Toyota Corolla</span>
-                <span className="text-warm-gold">GH₵ 420</span>
-              </div>
-              <div className="mt-2 flex items-center justify-between text-xs text-off-white/50">
-                <span>In stock</span>
-                <span>SKU: BP-TC-001</span>
-              </div>
-            </div>
-            <div className="mt-4 rounded-lg border border-warm-gold/30 bg-warm-gold/5 p-3">
-              <p className="font-mono text-xs text-warm-gold">Workshop Booking</p>
-              <p className="mt-1 text-xs text-off-white/70">
-                Vehicle + service + date/time → WhatsApp dispatch
-              </p>
-            </div>
+          <div className="flex items-center justify-between px-2 pt-1 pb-2.5">
+            <span className="font-mono text-xs text-off-white/60">
+              Spare-parts catalogue — live
+            </span>
+            <span className="rounded-full bg-warm-gold/15 px-2 py-0.5 font-mono text-xs text-warm-gold">
+              Live
+            </span>
           </div>
+          <Image
+            src="/images/projects/gusto-parts-catalog.png"
+            alt="GUSTO Service spare-parts catalogue with search, category filters and parts in stock"
+            width={1440}
+            height={900}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="h-auto w-full rounded-xl border border-white/10"
+          />
         </div>
       </div>
     </section>

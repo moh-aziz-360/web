@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="AziNxt Solutions">
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10" fill="#0B1020" stroke="#D5AA5A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M9.5 29.5 20 10l10.5 19.5" fill="none" stroke="#D5AA5A" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M15.4 23.2h9.2" fill="none" stroke="#D5AA5A" stroke-width="2.8" stroke-linecap="square"/>
+</svg>

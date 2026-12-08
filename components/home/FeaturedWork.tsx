@@ -4,9 +4,9 @@ import { ArrowRight } from "lucide-react";
 
 const stack = [
   "Next.js",
-  "TypeScript",
-  "PostgreSQL / Prisma",
-  "WhatsApp API",
+  "React",
+  "Vercel",
+  "WhatsApp ordering",
   "GH₵ Checkout",
 ];
 

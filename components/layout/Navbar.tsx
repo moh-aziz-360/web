@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -20,9 +21,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-obsidian/90 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="text-xl font-extrabold text-warm-gold">AziNxt</span>
-          <span className="text-sm font-medium text-off-white/70">Solutions</span>
+        <Link href="/" className="flex items-center gap-2.5">
+          <BrandMark className="h-9 w-9" />
+          <span className="flex flex-col leading-none">
+            <span className="text-lg font-extrabold text-warm-gold">AziNxt</span>
+            <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-off-white/50">
+              Solutions
+            </span>
+          </span>
         </Link>
 
         <ul className="hidden items-center gap-6 md:flex">

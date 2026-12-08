@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { contactSchema, projectQualificationSchema } from "@/lib/validation";
+import {
+  contactSchema,
+  isSpamSubmission,
+  projectQualificationSchema,
+} from "@/lib/validation";
 
 type RateEntry = { count: number; resetAt: number };
 const rateLimit = new Map<string, RateEntry>();
@@ -68,9 +72,10 @@ export async function POST(request: Request) {
   const record = body as Record<string, unknown>;
   const intent = record.intent === "start-project" ? "start-project" : "contact";
 
-  // Honeypot check
-  const honeypot = record.honeypot;
-  if (typeof honeypot === "string" && honeypot.trim() !== "") {
+  // Honeypot check — silently accept so bots do not learn they were filtered.
+  const honeypot =
+    typeof record.honeypot === "string" ? record.honeypot : undefined;
+  if (isSpamSubmission({ honeypot })) {
     return NextResponse.json({ ok: true });
   }
 

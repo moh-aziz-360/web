@@ -4,6 +4,7 @@ import {
   pricingGuidance,
 } from "@/content/services/services";
 import { buildMetadata } from "@/lib/metadata";
+import { SectorSolutions } from "@/components/services/SectorSolutions";
 
 export const metadata = buildMetadata("Services", "Services and pricing guidance.");
 
@@ -45,6 +46,8 @@ export default function ServicesPage() {
           </article>
         ))}
       </div>
+
+      <SectorSolutions />
 
       <section className="mt-16">
         <h2 className="font-display text-2xl font-bold text-off-white">

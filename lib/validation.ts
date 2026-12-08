@@ -18,7 +18,7 @@ export const sectors = [
   "Hospitality",
   "Agriculture & Distribution",
   "Education",
-  "Healthcare Admin",
+  "Healthcare Administration",
   "Other",
 ] as const;
 
@@ -51,4 +51,14 @@ export const projectQualificationSchema = z.object({
   honeypot: z.string().optional(),
 });
 
-export type ProjectQualificationInput = z.infer<typeof projectQualificationSchema>;
+export type ProjectQualificationInput = z.infer<
+  typeof projectQualificationSchema
+>;
+
+/**
+ * Honeypot field is hidden from people and filled by most simple bots.
+ * Submissions with a non-blank value are treated as spam and silently dropped.
+ */
+export function isSpamSubmission(input: { honeypot?: string }): boolean {
+  return typeof input.honeypot === "string" && input.honeypot.trim() !== "";
+}

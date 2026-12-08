@@ -36,8 +36,15 @@ const initialState: FormState = {
   honeypot: "",
 };
 
-export function ProjectQualificationForm() {
-  const [values, setValues] = useState<FormState>(initialState);
+export function ProjectQualificationForm({
+  defaultSector,
+}: {
+  defaultSector?: (typeof sectors)[number];
+}) {
+  const [values, setValues] = useState<FormState>(() => ({
+    ...initialState,
+    sector: defaultSector ?? "",
+  }));
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { siteConfig } from "@/lib/site-config";
 
 export function Footer() {
@@ -9,8 +10,18 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-4">
           <div>
-            <div className="text-lg font-extrabold text-warm-gold">AziNxt</div>
-            <p className="mt-2 text-sm text-off-white/70">
+            <div className="flex items-center gap-2.5">
+              <BrandMark className="h-8 w-8" />
+              <span className="flex flex-col leading-none">
+                <span className="font-display font-extrabold text-warm-gold">
+                  AziNxt
+                </span>
+                <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-off-white/50">
+                  Solutions
+                </span>
+              </span>
+            </div>
+            <p className="mt-3 text-sm text-off-white/70">
               Transforming businesses through innovative digital solutions.
             </p>
           </div>

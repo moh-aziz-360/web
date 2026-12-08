@@ -1,34 +1,115 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0B1020;
-  --foreground: #F4F5F7;
-
-  /* AziNxt visual tokens */
-  --color-obsidian: #0B1020;
-  --color-deep-blue: #151D30;
-  --color-warm-gold: #D5AA5A;
-  --color-off-white: #F4F5F7;
+  --background: #fafafa;
+  --foreground: #090d16;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-obsidian: #0B1020;
-  --color-deep-blue: #151D30;
-  --color-warm-gold: #D5AA5A;
-  --color-off-white: #F4F5F7;
+
+  /* AziNxt tonal system */
+  --color-obsidian: #0b1020;
+  --color-obsidian-soft: #0e1424;
+  --color-deep-blue: #151d30;
+  --color-ink: #090d16;
+  --color-paper: #fafafa;
+  --color-warm-gold: #d5aa5a;
+  --color-gold: #c4933f;
+  --color-off-white: #f4f5f7;
+
   --font-sans: var(--font-inter);
   --font-display: var(--font-jakarta);
   --font-mono: var(--font-jetbrains);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  }
+
+  ::selection {
+    background: rgba(196, 147, 63, 0.24);
+    color: #090d16;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(196, 147, 63, 0.75);
+    outline-offset: 2px;
+  }
 }
 
-.font-display {
-  font-family: var(--font-jakarta), var(--font-inter), sans-serif;
+@layer utilities {
+  /* Fine architectural grid, for dark surfaces */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Ink grid for light surfaces */
+  .grid-lines-ink {
+    background-image:
+      linear-gradient(to right, rgba(9, 13, 22, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(9, 13, 22, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Soft mesh glow behind obsidian sections */
+  .mesh-obsidian {
+    background-image:
+      radial-gradient(58% 48% at 50% -12%, rgba(213, 170, 90, 0.18), transparent 70%),
+      radial-gradient(42% 42% at 88% 6%, rgba(43, 66, 124, 0.5), transparent 72%),
+      radial-gradient(52% 52% at 6% 96%, rgba(20, 30, 58, 0.85), transparent 70%);
+  }
+
+  .mesh-paper {
+    background-image:
+      radial-gradient(60% 45% at 50% 0%, rgba(196, 147, 63, 0.07), transparent 72%),
+      radial-gradient(40% 40% at 100% 0%, rgba(9, 13, 22, 0.035), transparent 70%);
+  }
+
+  .hairline-y {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  .shadow-ambient {
+    box-shadow:
+      0 1px 2px rgba(9, 13, 22, 0.04),
+      0 18px 44px -30px rgba(9, 13, 22, 0.38);
+  }
+
+  .shadow-float {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 22px 60px -22px rgba(4, 8, 20, 0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

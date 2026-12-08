@@ -64,21 +64,19 @@ const nodes: ArchNode[] = [
 function ArchNodeCard({ node }: { node: ArchNode }) {
   const Icon = node.icon;
   return (
-    <div className="relative rounded-xl border border-white/10 bg-deep-blue/90 p-4">
+    <div className="rounded-xl border border-slate-200/80 bg-paper p-4">
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-warm-gold/30 bg-warm-gold/10 text-warm-gold">
-          <Icon size={18} aria-hidden="true" />
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/25 bg-gold/[0.07] text-gold">
+          <Icon size={17} aria-hidden="true" />
         </span>
         <div>
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-warm-gold/70">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#8A6524]/80">
             {node.step}
           </p>
-          <p className="mt-0.5 font-display text-sm font-semibold text-off-white">
+          <p className="mt-0.5 font-display text-sm font-semibold text-ink">
             {node.title}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-off-white/60">
-            {node.detail}
-          </p>
+          <p className="mt-1 text-xs leading-relaxed text-ink/55">{node.detail}</p>
         </div>
       </div>
     </div>
@@ -88,11 +86,11 @@ function ArchNodeCard({ node }: { node: ArchNode }) {
 function FlowArrow({ label }: { label: string }) {
   return (
     <div className="flex flex-col items-center gap-1 py-1.5" aria-hidden="true">
-      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-off-white/35">
+      <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-ink/30">
         {label}
       </span>
-      <span className="h-2.5 w-px bg-warm-gold/30" />
-      <ArrowDown size={13} className="text-warm-gold/60" />
+      <span className="h-2.5 w-px bg-gold/30" />
+      <ArrowDown size={12} className="text-gold/60" />
     </div>
   );
 }
@@ -103,14 +101,12 @@ function FlowArrow({ label }: { label: string }) {
  */
 export function SystemArchitectureDiagram() {
   return (
-    <figure className="relative overflow-hidden rounded-2xl border border-white/10 bg-obsidian/60 p-5 backdrop-blur-md sm:p-7">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-warm-gold/40 to-transparent" />
-
+    <figure className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-ambient sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-warm-gold">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A6524]">
           System architecture
         </p>
-        <span className="rounded-full border border-white/10 bg-obsidian/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-off-white/50">
+        <span className="rounded-full border border-slate-200/80 bg-paper px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/40">
           Public flow + staff surface
         </span>
       </div>
@@ -131,14 +127,14 @@ export function SystemArchitectureDiagram() {
         </div>
       </div>
 
-      <figcaption className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-off-white/50">
+      <figcaption className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ink/40">
         <span className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-warm-gold" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true" />
           Customer-facing flow
         </span>
         <span className="flex items-center gap-2">
           <span
-            className="h-2 w-2 rounded-full border border-warm-gold/60"
+            className="h-2 w-2 rounded-full border border-gold/60"
             aria-hidden="true"
           />
           Staff-only surface

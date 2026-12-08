@@ -1,22 +1,26 @@
 import { projects } from "@/lib/projects";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { buildMetadata } from "@/lib/metadata";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata = buildMetadata("Projects", "Project case studies.");
 
 export default function ProjectsPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <header className="relative overflow-hidden rounded-2xl border border-white/10 bg-deep-blue/80 p-8 backdrop-blur-md">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-warm-gold/40 to-transparent" />
-        <h1 className="font-display text-3xl font-bold text-off-white sm:text-4xl">
-          Projects
-        </h1>
-        <p className="mt-3 max-w-2xl text-off-white/75">
-          Real work, documented with scope, screenshots and honest outcomes.
-        </p>
-      </header>
-      <ProjectShowcase projects={projects} />
-    </main>
+    <>
+      <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
+        eyebrow="Projects"
+        title="Real work, documented honestly."
+        description="Scope, screenshots and outcomes from products that are actually running — no invented case studies, no placeholder logos."
+      />
+
+      <div className="relative bg-paper">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 mesh-paper" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <ProjectShowcase projects={projects} />
+        </div>
+      </div>
+    </>
   );
 }

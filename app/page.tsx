@@ -4,7 +4,7 @@ import { CoreServices } from "@/components/home/CoreServices";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { ProcessPreview } from "@/components/home/ProcessPreview";
 import { WhyAziNxt } from "@/components/home/WhyAziNxt";
-import { Faq } from "@/components/home/Faq";
+import { FaqSection } from "@/components/home/FaqSection";
 import { ConversionCta } from "@/components/home/ConversionCta";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -22,7 +22,7 @@ export default function Home() {
       <FeaturedWork />
       <ProcessPreview />
       <WhyAziNxt />
-      <Faq />
+      <FaqSection />
       <ConversionCta />
     </>
   );

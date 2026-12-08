@@ -1,6 +1,6 @@
-import { siteConfig } from "@/lib/site-config";
 import { buildMetadata } from "@/lib/metadata";
 import { sectors } from "@/lib/validation";
+import { PageHero } from "@/components/layout/PageHero";
 import { ProjectQualificationForm } from "@/components/contact/ProjectQualificationForm";
 
 export const metadata = buildMetadata(
@@ -22,29 +22,34 @@ export default async function StartProjectPage({
   const defaultSector = resolveSector(params.sector);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h1 className="text-3xl font-bold text-off-white sm:text-4xl">
-        Start a Project
-      </h1>
-      <p className="mt-4 max-w-2xl text-off-white/75">
-        Tell us about your challenge. We&apos;ll respond within 24 hours.
-      </p>
-      {defaultSector ? (
-        <p className="mt-2 font-mono text-xs uppercase tracking-widest text-warm-gold">
-          Sector preselected: {defaultSector}
-        </p>
-      ) : null}
-      <div className="mt-8 max-w-3xl">
-        <ProjectQualificationForm defaultSector={defaultSector} />
-      </div>
-      <a
-        href={siteConfig.whatsapp.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 inline-block rounded-full border border-warm-gold px-6 py-3 font-semibold text-warm-gold"
+    <>
+      <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Start a project" }]}
+        eyebrow="Start a project"
+        title="Build the brief in a couple of minutes."
+        description="Pick the shape of the work, set a budget range and describe the bottleneck. You will see the brief assemble as you go."
       >
-        Or chat on WhatsApp
-      </a>
-    </main>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
+            Replies within 24 hours
+          </span>
+          <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
+            No obligation
+          </span>
+          {defaultSector ? (
+            <span className="rounded-full border border-warm-gold/30 bg-warm-gold/[0.08] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-warm-gold">
+              Sector preselected: {defaultSector}
+            </span>
+          ) : null}
+        </div>
+      </PageHero>
+
+      <div className="relative bg-paper">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 mesh-paper" />
+        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <ProjectQualificationForm defaultSector={defaultSector} />
+        </div>
+      </div>
+    </>
   );
 }

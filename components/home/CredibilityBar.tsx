@@ -1,21 +1,25 @@
 import { Globe2, Layers, ShieldCheck } from "lucide-react";
 
 const items = [
-  { icon: Globe2, label: "Ghanaian & International Businesses" },
-  { icon: Layers, label: "End-to-End Delivery" },
-  { icon: ShieldCheck, label: "Transparent Scope & Ownership" },
+  { icon: Globe2, label: "Ghanaian & international businesses" },
+  { icon: Layers, label: "End-to-end delivery" },
+  { icon: ShieldCheck, label: "Transparent scope & ownership" },
 ];
 
 export function CredibilityBar() {
   return (
-    <section className="border-y border-white/10 bg-deep-blue">
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 py-8 sm:grid-cols-3 sm:px-6">
-        {items.map(({ icon: Icon, label }) => (
-          <div key={label} className="flex items-center gap-3">
-            <Icon size={22} className="text-warm-gold" />
-            <span className="text-sm font-medium text-off-white">{label}</span>
-          </div>
-        ))}
+    <section className="border-b border-slate-200/80 bg-white">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <ul className="grid divide-y divide-slate-200/80 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {items.map(({ icon: Icon, label }) => (
+            <li key={label} className="flex items-center gap-3 py-5 sm:justify-center sm:px-6">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/20 bg-gold/[0.07] text-gold">
+                <Icon size={14} aria-hidden="true" />
+              </span>
+              <span className="text-[13px] font-medium text-ink/65">{label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

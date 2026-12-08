@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-obsidian text-off-white">
+      <body className="flex min-h-full flex-col bg-paper text-ink">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -2,6 +2,8 @@ export type ProjectFilter = "E-Commerce" | "Custom Software" | "Websites";
 
 export type ProjectScreenshot = {
   label: string;
+  /** Short tab label used by the showcase rails. */
+  shortLabel: string;
   src: string;
   width: number;
   height: number;
@@ -175,6 +177,7 @@ export const projects: Project[] = [
       {
         label:
           "Storefront — hero, featured spare-parts shelf and live stock figures",
+        shortLabel: "Storefront",
         src: "/images/projects/gusto-hero-storefront.png",
         width: 1440,
         height: 900,
@@ -182,18 +185,21 @@ export const projects: Project[] = [
       },
       {
         label: "Spare-parts catalogue with search and category filters",
+        shortLabel: "Parts Catalogue",
         src: "/images/projects/gusto-parts-catalog.png",
         width: 1440,
         height: 900,
       },
       {
         label: "Workshop bay booking with the fixed-price service menu",
+        shortLabel: "Workshop Booking",
         src: "/images/projects/gusto-workshop-booking.png",
         width: 1440,
         height: 900,
       },
       {
         label: "Order and booking tracking by reference and phone number",
+        shortLabel: "Order Tracking",
         src: "/images/projects/gusto-order-tracking.png",
         width: 1440,
         height: 900,
@@ -201,6 +207,7 @@ export const projects: Project[] = [
       },
       {
         label: "Mobile storefront at 390 × 844",
+        shortLabel: "Mobile View",
         src: "/images/projects/gusto-mobile-view.png",
         width: 390,
         height: 844,
